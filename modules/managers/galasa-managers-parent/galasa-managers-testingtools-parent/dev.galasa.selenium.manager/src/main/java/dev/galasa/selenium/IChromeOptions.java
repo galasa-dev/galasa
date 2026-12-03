@@ -33,12 +33,6 @@ public interface IChromeOptions {
 
     public void setAcceptInsecureCerts(boolean bool);
 
-    /**
-     * @deprecated Use {@link IChromeOptions#addArguments(arguments)} instead.
-     */
-    @Deprecated(forRemoval = true, since = "0.39.0")
-    public void setHeadless(boolean bool);
-
     public void setBinary(File path);
 
     public void setBinary(String path);
@@ -70,12 +64,6 @@ public interface IChromeOptions {
     public Object getCapability(String capabilityName);
 
     public Set<String> getCapabilityNames();
-
-    /**
-     * @deprecated Use {@link IChromeOptions#getCapability(string)} instead.
-     */
-    @Deprecated(forRemoval = true, since = "0.39.0")
-    public Object getExperimentalOption(String name);
 
     public Platform getPlatform();
 

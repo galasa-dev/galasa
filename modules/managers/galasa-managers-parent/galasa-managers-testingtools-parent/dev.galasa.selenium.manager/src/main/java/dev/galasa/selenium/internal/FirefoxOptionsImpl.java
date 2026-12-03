@@ -26,7 +26,6 @@ import dev.galasa.selenium.IFirefoxOptions;
  */
 public class FirefoxOptionsImpl implements IFirefoxOptions {
     public FirefoxOptions options;
-    private boolean isLegacy;
 
     public FirefoxOptionsImpl() {
         this.options = new FirefoxOptions();
@@ -61,21 +60,6 @@ public class FirefoxOptionsImpl implements IFirefoxOptions {
        options.setProfile(profile);
     }
 
-    /**
-     * @deprecated Use {@link IFirefoxOptions#addArguments(arguments)} instead.
-     */
-    @Deprecated(forRemoval = true, since = "0.39.0")
-    @Override
-    public void setHeadless(boolean isHeadless) {
-        if (isHeadless) {
-            options.addArguments(List.of("-headless"));
-        } else {
-            throw new UnsupportedOperationException(
-                "setHeadless(false) is no longer supported in Selenium 4. See the Galasa 0.39.0 release notes for guidance on migration."
-            );
-        }
-    }
-
     @Override
     public void setAcceptInsecureCerts(boolean bool){
         options.setAcceptInsecureCerts(bool);
@@ -104,16 +88,6 @@ public class FirefoxOptionsImpl implements IFirefoxOptions {
     @Override
     public void setCapability(String key, Object value) {
         options.setCapability(key, value);
-    }
-
-    /**
-     * @deprecated Removed in Selenium 4. See https://www.selenium.dev/documentation/webdriver/troubleshooting/upgrade_to_selenium_4/
-     */
-    @Deprecated(forRemoval = true, since = "0.39.0")
-    @Override
-    public void setLegacy(boolean isLegacy) {
-        options.setCapability("marionette", !isLegacy);
-        this.isLegacy = isLegacy;
     }
 
     @Override
@@ -154,15 +128,6 @@ public class FirefoxOptionsImpl implements IFirefoxOptions {
 	@Override
 	public boolean isJavascriptEnabled() {
 		return is("javascriptEnabled");
-	}
-
-    /**
-     * @deprecated Removed in Selenium 4. See https://www.selenium.dev/documentation/webdriver/troubleshooting/upgrade_to_selenium_4/
-     */
-    @Deprecated(forRemoval = true, since = "0.39.0")
-	@Override
-	public boolean isLegacy() {
-		return this.isLegacy;
 	}
 
 	@Override
