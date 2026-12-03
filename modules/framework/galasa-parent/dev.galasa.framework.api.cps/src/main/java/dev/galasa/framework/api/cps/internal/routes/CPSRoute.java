@@ -18,9 +18,6 @@ import java.util.Collection;
 import javax.servlet.http.HttpServletResponse;
 import javax.validation.constraints.NotNull;
 
-import com.google.gson.JsonArray;
-import com.google.gson.JsonObject;
-
 import dev.galasa.framework.api.beans.GalasaProperty;
 import dev.galasa.framework.api.beans.GalasaPropertyData;
 import dev.galasa.framework.api.beans.GalasaPropertyMetadata;
@@ -334,23 +331,6 @@ public abstract class CPSRoute extends ProtectedRoute {
             GalasaProperty galasaProperty = new GalasaProperty(metadata,data);
 
             results.add(galasaProperty);
-        }
-        return gson.toJson(results);
-    }
-
-    protected String buildPropertiesResponseBody(Map<GalasaPropertyName, CPSProperty> properties) {
-        /*
-         * Builds a json array object containing the legacy format of the Properties
-         */
-        JsonArray results = new JsonArray();
-        for (Map.Entry<GalasaPropertyName, CPSProperty> entry : properties.entrySet()) {
-            CPSProperty property = entry.getValue();
-
-            JsonObject responseProperty = new JsonObject();
-            responseProperty.addProperty("name", property.getName());
-            responseProperty.addProperty("value", property.getValue());
-
-            results.add(responseProperty);
         }
         return gson.toJson(results);
     }
