@@ -15,7 +15,6 @@ public class ScheduleRequest implements Serializable {
 
     private List<String>            classNames;
     private String                  requestorType;
-    private String                  requestor;
     private String                  user;
     private String                  testStream;
     private String                  obr;
@@ -37,10 +36,6 @@ public class ScheduleRequest implements Serializable {
 
     public String getRequestorType() {
         return requestorType;
-    }
-
-    public String getRequestor() {
-        return requestor;
     }
 
     public String getUser() {
@@ -65,10 +60,6 @@ public class ScheduleRequest implements Serializable {
 
     public void setRequestorType(String requestorType) {
         this.requestorType = requestorType;
-    }
-
-    public void setRequestor(String requestor) {
-        this.requestor = requestor;
     }
 
     public void setUser(String user) {

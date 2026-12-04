@@ -7,7 +7,7 @@ package dev.galasa.selenium;
 
 import java.util.List;
 
-public interface IWebDriver extends ISeleniumManager {
+public interface IWebDriver {
     /**
      * Allocate a new WebPage
      * @throws SeleniumManagerException

@@ -64,37 +64,6 @@ public class Terminal implements ITerminal {
     private List<String>  deviceTypes;
     private String        requestedDeviceName;
 
-    /**
-     * @deprecated use the {@link #Terminal(String id, String host, int port, boolean ssl, TerminalSize primarySize, TerminalSize alternateSize, ITextScannerManagerSpi textScan, Charset codePage)}
-     * constructor instead.  
-     */
-    @Deprecated(since = "0.28.0", forRemoval = true)
-    public Terminal(String id, String host, int port, ITextScannerManagerSpi textScan) throws TerminalInterruptedException {
-        this(id, host, port, false, 80, 24, 0, 0, textScan);
-    }
-
-    /**
-     * @deprecated use the {@link #Terminal(String id, String host, int port, boolean ssl, TerminalSize primarySize, TerminalSize alternateSize, ITextScannerManagerSpi textScan, Charset codePage)}
-     * constructor instead.  
-     */
-    @Deprecated(since = "0.28.0", forRemoval = true)
-    public Terminal(String id, String host, int port, boolean ssl, ITextScannerManagerSpi textScan) throws TerminalInterruptedException {
-        this(id, host, port, ssl, 80, 24, 0, 0, textScan);
-    }
-
-    /**
-     * @deprecated use the {@link #Terminal(String id, String host, int port, boolean ssl, TerminalSize primarySize, TerminalSize alternateSize, ITextScannerManagerSpi textScan, Charset codePage)}
-     * constructor instead.  
-     */
-    @Deprecated(since = "0.28.0", forRemoval = true)
-    public Terminal(String id, String host, int port, boolean ssl, int primaryColumns, int primaryRows, int alternateColumns, int alternateRows, ITextScannerManagerSpi textScan) throws TerminalInterruptedException {
-        network = new Network(host, port, ssl, false, id);
-        screen = new Screen(primaryColumns, primaryRows, alternateColumns, alternateRows, this.network);
-        this.id = id;
-        this.textScan = textScan;
-    }
-
-
     public Terminal(String id, String host, int port, boolean ssl, boolean verifyServer, TerminalSize primarySize, TerminalSize alternateSize, ITextScannerManagerSpi textScan, Charset codePage) throws TerminalInterruptedException {
         this(id, host, port, ssl, verifyServer, primarySize, alternateSize, textScan, codePage, new Network(host, port, ssl, verifyServer, id));
     }

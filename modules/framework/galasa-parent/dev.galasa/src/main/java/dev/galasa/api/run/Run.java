@@ -135,33 +135,11 @@ public class Run {
         return obr;
     }
 
-    /** 
-     * @deprecated
-     * This method will be removed in later versions of the code.
-     * 
-     * Use {@link #isLocal} instead.
-     */
-    @Deprecated(since = "0.30.0", forRemoval = true)
-    public boolean getLocal() {
-        return isLocal();
-    }
-
     /**
      * @since 0.30.0
      */
     public boolean isLocal(){
         return isLocal;
-    }
-
-    /** 
-     * @deprecated
-     * This method will be removed in later versions of the code.
-     * 
-     * Use {@link #isTraceEnabled} instead.
-     */
-    @Deprecated (since = "0.30.0", forRemoval = true)
-    public boolean getTrace() {
-        return isTraceEnabled();
     }
 
     /**

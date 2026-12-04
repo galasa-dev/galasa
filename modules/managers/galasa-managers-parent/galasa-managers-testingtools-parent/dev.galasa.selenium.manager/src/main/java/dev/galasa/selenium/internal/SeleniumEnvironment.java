@@ -21,7 +21,6 @@ import dev.galasa.framework.spi.IDssAction;
 import dev.galasa.framework.spi.IDynamicStatusStoreService;
 import dev.galasa.framework.spi.ResourceUnavailableException;
 import dev.galasa.selenium.Browser;
-import dev.galasa.selenium.ISeleniumManager;
 import dev.galasa.selenium.IWebDriver;
 import dev.galasa.selenium.IWebPage;
 import dev.galasa.selenium.SeleniumManagerException;
@@ -43,7 +42,7 @@ public class SeleniumEnvironment {
 	private Path screenshotRasDirectory;
 		
 	private List<String> slots = new ArrayList<>();
-	private List<ISeleniumManager> drivers = new ArrayList<>();
+	private List<IWebDriver> drivers = new ArrayList<>();
 	
 	private IDynamicStatusStoreService dss;
 	private String runName;
@@ -55,40 +54,6 @@ public class SeleniumEnvironment {
 		this.screenshotRasDirectory = screenshotRasDirectory;
 		this.dss = seleleniumManager.getDss();
 		this.runName = seleniumManager.getFramework().getTestRunName();
-	}
-	
-	/**
-	 * Allocate the driver based on CPS configurations.
-	 * 
-	 * @param browser
-	 * @return
-	 * @throws SeleniumManagerException
-	 */
-	public ISeleniumManager allocateDriver(Browser browser) throws ResourceUnavailableException, SeleniumManagerException {
-		ISeleniumManager driver;
-		Path driverRasDir = screenshotRasDirectory;
-		
-		try {
-			if (browser.equals(Browser.NOTSPECIFIED)) {
-				browser = Browser.valueOf(SeleniumDefaultDriver.get());
-			}
-			
-			switch(SeleniumWebDriverType.get()) {
-		    case ("local"):
-		    	driver = new LocalDriverImpl(seleniumManager, browser, driverRasDir);
-		    	break;
-		    default:
-		    	// Get a slot or fail
-				String slotName = allocateSlot();
-		    	driver =  new RemoteDriverImpl(this, seleniumManager, browser, slotName, driverRasDir);
-		    	break;
-			}
-		} catch (ConfigurationPropertyStoreException e) {
-			throw new SeleniumManagerException("Failed to fetch Driver type", e);
-		}
-		drivers.add(driver);
-		return driver;
-
 	}
 	
 	/**
@@ -191,7 +156,7 @@ public class SeleniumEnvironment {
 	 * @throws SeleniumManagerException
 	 */
 	public void screenShotPages() throws SeleniumManagerException {
-		for (ISeleniumManager driver: drivers) {
+		for (IWebDriver driver: drivers) {
 			for (IWebPage page : driver.getPages()) {
 				page.takeScreenShot();
 			}
@@ -208,7 +173,7 @@ public class SeleniumEnvironment {
 	}
 	
 	public void closePages() throws SeleniumManagerException {
-		for (ISeleniumManager driver: drivers) {
+		for (IWebDriver driver: drivers) {
 			driver.discard();
 		}
 	}

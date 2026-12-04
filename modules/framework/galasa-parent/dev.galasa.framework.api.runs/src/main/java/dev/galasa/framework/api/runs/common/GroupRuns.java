@@ -155,10 +155,6 @@ public class GroupRuns extends ProtectedRoute {
                 }
             }
 
-            if (jwtRequestor == null) {
-                jwtRequestor = request.getRequestor();
-            }
-
             String user = request.getUser();
             if (user == null || user.isEmpty()) {
                 user = jwtRequestor;

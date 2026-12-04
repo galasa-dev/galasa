@@ -14,7 +14,7 @@ sequenceDiagram
     User ->> WebUI : Navigates to the web UI
 
     activate WebUI
-    WebUI->> AuthAPI: GET /auth?client_id=galasa-webui&callback_url=http://webui-hostname/callback
+    WebUI->> AuthAPI: GET /auth?client_id=galasa-webui&base64_callback_url=<base64url-encoded callback URL>
     
     activate AuthAPI
     note left of User: This GET /auth request uses the static client ID for the web UI that was configured into Dex.
@@ -29,9 +29,9 @@ sequenceDiagram
     AuthAPI ->> WebUI: Redirect to http://webui-hostname/callback?code=someauthcode
 
     deactivate AuthAPI
-    note left of User : The redirect's location is the same "callback_url" provided in the initial GET /auth request.
+    note left of User : The redirect's location is the decoded "base64_callback_url" provided in the initial GET /auth request.
 
-    WebUI ->> AuthAPI: POST /auth (client_id, client_secret, code)
+    WebUI ->> AuthAPI: POST /auth/tokens (client_id, client_secret, code)
     activate AuthAPI
     AuthAPI ->> Dex: POST /token (client_id, client_secret, code)
     activate Dex
@@ -67,7 +67,7 @@ sequenceDiagram
     AuthAPI --> WebUI: Success response (client_id, client_secret)
     deactivate AuthAPI
 
-    WebUI ->> AuthAPI: GET /auth?client_id=myclient&callback_url=http://webui-hostname/callback
+    WebUI ->> AuthAPI: GET /auth?client_id=myclient&base64_callback_url=<base64url-encoded callback URL>
     activate AuthAPI
     note left of User : The following is identical to the initial authentication flow, but the client_id used will be the ID of the newly created Dex client.
 
@@ -77,9 +77,9 @@ sequenceDiagram
     deactivate Dex
     AuthAPI --> WebUI: Redirect to http://webui-hostname/callback?code=someauthcode
     deactivate AuthAPI
-    note left of User : The redirect's location is the same "callback_url" provided in the GET /auth request.
+    note left of User : The redirect's location is the decoded "base64_callback_url" provided in the GET /auth request.
 
-    WebUI ->> AuthAPI: POST /auth (client_id, client_secret, code)
+    WebUI ->> AuthAPI: POST /auth/tokens (client_id, client_secret, code)
     activate AuthAPI
     AuthAPI ->> Dex: POST /token (client_id, client_secret, code)
     activate Dex
@@ -106,7 +106,7 @@ sequenceDiagram
     User ->> GalasaCLI: Runs "galasactl auth login"
     activate GalasaCLI
 
-    GalasaCLI ->> AuthAPI: POST /auth (client_id, client_secret, refresh_token)
+    GalasaCLI ->> AuthAPI: POST /auth/tokens (client_id, client_secret, refresh_token)
     activate AuthAPI
 
     AuthAPI ->> Dex: POST /token (client_id, client_secret, refresh_token)

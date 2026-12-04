@@ -102,7 +102,7 @@ public class AuthenticationServlet extends BaseServlet {
 
         rbacService = getRBACService(framework);
         
-        addRoute(new AuthRoute(getResponseBuilder(), oidcProvider, authService, env, dssService));
+        addRoute(new AuthRoute(getResponseBuilder(), oidcProvider, dssService));
         addRoute(new AuthClientsRoute(getResponseBuilder(), authService, rbacService));
         addRoute(new AuthCallbackRoute(getResponseBuilder(), externalApiServerUrl, dssService));
 

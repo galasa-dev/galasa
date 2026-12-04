@@ -68,9 +68,6 @@ public class RunQueryRoute extends RunsRoute {
 			"to", "endTime",
 			"testclass", "testName");
 
-	// No longer used, but keep it for now to avoid breaking existing clients
-	public static final String QUERY_PARAMETER_INCLUDECURSOR = "includecursor";
-
 	public static final String QUERY_PARAMETER_SORT = "sort";
 	public static final String QUERY_PARAMETER_RESULT = "result";
 	public static final String QUERY_PARAMETER_STATUS = "status";
@@ -94,7 +91,7 @@ public class RunQueryRoute extends RunsRoute {
 			QUERY_PARAMETER_BUNDLE, QUERY_PARAMETER_DETAIL, QUERY_PARAMETER_REQUESTOR, QUERY_PARAMETER_USER,
 			QUERY_PARAMETER_FROM, QUERY_PARAMETER_TO, QUERY_PARAMETER_TESTNAME,
 			QUERY_PARAMETER_SIZE, QUERY_PARAMETER_GROUP, QUERY_PARAMETER_SUBMISSION_ID,
-			QUERY_PARAMETER_INCLUDECURSOR, QUERY_PARAMETER_CURSOR, QUERY_PARAMETER_RUNNAME,
+			QUERY_PARAMETER_CURSOR, QUERY_PARAMETER_RUNNAME,
 			QUERY_PARAMETER_RUNID, QUERY_PARAMETER_TAGS);
 
 	private static final GalasaGson gson = new GalasaGson();
