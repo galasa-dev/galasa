@@ -250,7 +250,7 @@ external:
 
   - group: org.apache.commons
     artifact: commons-lang3
-    version: 3.20.0
+    version: 3.22.0
     obr: true
     bom: true
     mvp: true
