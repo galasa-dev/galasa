@@ -37,17 +37,6 @@ paths:
           required: true
           schema:
             type: string
-        - name: callback_url
-          in: query
-          description: |
-            Deprecated. Use 'base64_callback_url' instead.
-
-            The URL to return to once the authentication process is complete.
-            This should be a URL to a client web application.
-          deprecated: true
-          required: false
-          schema:
-            type: string
         - name: base64_callback_url
           in: query
           description: |
@@ -80,43 +69,6 @@ paths:
         '500':
           $ref: '#/components/responses/InternalServerError'
     
-    # POST /auth is deprecated in favour of POST /auth/tokens and will be removed in a future release
-    post:
-      operationId: postAuthenticate
-      deprecated: true
-      summary: Provide a refresh token and get back a JWT for authenticating to a Galasa ecosystem.
-      tags:
-      - Authentication API
-      security: []
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/AuthProperties'
-      responses:
-        '200':
-          description: Returns a JSON Object containing a JWT and refresh token
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/TokenResponse'
-        '400':
-          description: Bad Request
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/APIError'
-              examples:
-                missingparametererror:
-                  value:
-                    error_code: 5400
-                    error_message: "E: Error occurred when trying to execute request '/auth'. Check your request parameters or report the problem to your Galasa Ecosystem owner."
-                  summary: One or more required body properties are missing
-        '401':
-          $ref: "#/components/responses/Unauthorized"
-        '500':
-          $ref: '#/components/responses/InternalServerError'
   /auth/callback:
     parameters:
       - $ref: '#/components/parameters/ClientApiVersion'
@@ -1167,198 +1119,6 @@ paths:
                   summary: An Error occurred because the property does not exist
         '500':
           $ref: '#/components/responses/InternalServerError'
-##################################################################################
-# Deprecated CPS API
-##################################################################################
-  /cps/namespace:
-    parameters:
-      - $ref: '#/components/parameters/ClientApiVersion'
-    get:
-      operationId: getCpsNamespaces
-      deprecated: true
-      summary: Get CPS Namespaces
-      tags:
-      - Configuration Property Store API
-      responses:
-        '200':
-          description: Array of CPS Namespaces
-          content:
-            application/json:
-              schema:
-                type: array
-                items:
-                  type: string
-        '401':
-          $ref: "#/components/responses/Unauthorized"
-        '403':
-          $ref: "#/components/responses/Forbidden"
-        '500':
-          $ref: '#/components/responses/InternalServerError'
-  /cps/namespace/{namespace}:
-    parameters:
-      - $ref: '#/components/parameters/ClientApiVersion'
-    get:
-      operationId: getCpsNamespaceProperties
-      deprecated: true
-      summary: Get all properties for a namepace
-      tags:
-      - Configuration Property Store API
-      parameters:
-        - name: namespace
-          in: path
-          description: |
-            Property Namespace. First character of the namespace must be in the 'a'-'z' range,
-            and following characters can be 'a'-'z' or '0'-'9'
-          required: true
-          schema:
-            type: string
-      responses:
-        '200':
-          description: Array of CPS Properties
-          content:
-            application/json:
-              schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/GalasaProperty'
-        '401':
-          $ref: "#/components/responses/Unauthorized"
-        '403':
-          $ref: "#/components/responses/Forbidden"
-        '404':
-          description: Bad Request
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/APIError'
-              examples:
-                namespaceerror:
-                  value:
-                    error_code: 5016
-                    error_message: "GAL5016E: Error occurred when trying to access namespace 'xyz'. The Namespace provided is invalid."
-                  summary: An Error occurred when trying to retrieve the CPS namespaces
-        '500':
-          $ref: '#/components/responses/InternalServerError'
-  /cps/namespace/{namespace}/prefix/{prefix}/suffix/{suffix}:
-    parameters:
-      - $ref: '#/components/parameters/ClientApiVersion'
-    get:
-      operationId: getCpsNamespaceCascadeProperty
-      deprecated: true
-      summary: Get cascade CPS property
-      description: |
-        Searches for a property using namespace, prefix suffix and infixes.
-        Deprecated in v0.31.0.
-        Use the /cps/{namespace}/properties call instead, using the prefix, suffix and infix query parameters, instead of this call.
-        This call will be removed in a future version of this REST API.
-
-        Requests to this endpoint require a valid bearer token in JWT format to be provided
-        in the 'Authorization' header (e.g. 'Authorization: Bearer <bearer-token>').
-      tags:
-      - Configuration Property Store API
-      parameters:
-      - name: namespace
-        in: path
-        description: |
-            Property Namespace. The first character of the namespace must be in the 'a'-'z' or 'A'-'Z' ranges,
-            and following characters can be 'a'-'z' or 'A'-'Z' or '0'-'9'
-        required: true
-        schema:
-          type: string
-      - name: prefix
-        in: path
-        description: |
-          Property Prefix. The first character of the namespace must be in the 'a'-'z' or 'A'-'Z' ranges,
-            and following characters can be 'a'-'z', 'A'-'Z', '0'-'9', '.' (period), '-' (dash) or '_' (underscore)
-        required: true
-        schema:
-          type: string
-      - name: suffix
-        in: path
-        description: |
-          Property suffix. The first character of the namespace must be in the 'a'-'z' or 'A'-'Z' ranges,
-          and following characters can be 'a'-'z', 'A'-'Z', '0'-'9', '.' (period), '-' (dash) or '_' (underscore)
-        required: true
-        schema:
-          type: string
-      - name: infixes
-        in: query
-        description: |
-          Property infixes. The first character of the namespace must be in the 'a'-'z' or 'A'-'Z' ranges,
-          and following characters can be 'a'-'z', 'A'-'Z', '0'-'9', '.' (period), '-' (dash) or '_' (underscore)
-        schema:
-          type: array
-          items:
-            type: string
-      responses:
-        '200':
-          description: CPS Property
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/CpsProperty'
-        '401':
-          $ref: "#/components/responses/Unauthorized"
-        '403':
-          $ref: "#/components/responses/Forbidden"
-        '500':
-          $ref: '#/components/responses/InternalServerError'
-  /cps/namespace/{namespace}/property/{property}:
-    parameters:
-      - $ref: '#/components/parameters/ClientApiVersion'
-    put:
-      operationId: putCpsNamespaceProperty
-      deprecated: true
-      summary: Put new CPS Property
-      description: |
-        Searches multiple places in the property store for the first property matching the namespace,
-        prefix and suffix, and as many of the leading infix strings as possible.
-        This results in a value which is the most specific, given a sparsely populated hierarchical
-        structure of property names.
-        Over-rides of values (if present) are returned in preference to the normal stored value
-        of a property.
-
-        Requests to this endpoint require a valid bearer token in JWT format to be provided
-        in the 'Authorization' header (e.g. 'Authorization: Bearer <bearer-token>').
-      tags:
-      - Configuration Property Store API
-      parameters:
-      - name: namespace
-        in: path
-        description: |
-            Property Namespace. First character of the namespace must be in the 'a'-'z' range,
-            and following characters can be 'a'-'z' or '0'-'9'
-        required: true
-        schema:
-          type: string
-      - name: property
-        in: path
-        description: |
-          Property Name.
-          The first character of the namespace must be in the 'a'-'z' or 'A'-'Z' ranges,
-          and following characters can be 'a'-'z', 'A'-'Z', '0'-'9', '.' (period), '-' (dash) or '_' (underscore)
-        required: true
-        schema:
-          type: string
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/CpsProperty'
-      responses:
-        '200':
-          description: CPS Property
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/CpsProperty'
-        '401':
-          $ref: "#/components/responses/Unauthorized"
-        '403':
-          $ref: "#/components/responses/Forbidden"
-        '500':
-          $ref: '#/components/responses/InternalServerError'
 
 ##################################################################################
 # Monitors API
@@ -1837,18 +1597,6 @@ paths:
             type: string
           example: my-zos-tests
 
-        # Temporary feature flag to enable cursor-based pagination
-        - name: includeCursor
-          in: query
-          deprecated: true
-          description: |
-            Deprecated: Cursor-based pagination is enabled by default as of 0.46.0, so this query parameter is no longer used.
-
-            A boolean flag to enable cursor-based pagination and return the next page cursor
-            in the response. If omitted, it will default to false.
-          schema:
-            type: string
-          example: 'true'
         - name: cursor
           in: query
           description: |
@@ -3142,14 +2890,6 @@ components:
         token_expiry_warning_days:
           type: integer
           description: The number of days before token expiry when a warning should be displayed. Only returned when exchanging a refresh token for a JWT.
-    CpsProperty:
-      type: object
-      properties:
-        name:
-          type: string
-          description: The fully-qualified property name, including the 'namespace'.
-        value:
-          type: string
     GalasaMonitor:
       type: object
       properties:
@@ -3573,16 +3313,6 @@ components:
             type: string
         requestorType:
           type: string
-        requestor:
-          type: string
-          description: |-
-            This field is here for backwards-compatability reasons.
-            The value of the field is not used.
-            It is deprecated, as of v0.44.0 and may be removed in future versions of Galasa.
-            The requestor information is stamped into each launched test, but is now 
-            taken from the signed JWT token rather than trusting what the REST caller sends
-            in this field. 
-            This means launching tests attributed to the wrong person are not now possible.
         user:
           type: string
           description: |-
@@ -3640,18 +3370,6 @@ components:
             isEnabled:
               type: boolean
               description: A boolean value that represents whether the Galasa monitor should be enabled or disabled.
-    # UpdateRunStatusRequest now deprecated in favour of UpdateRunRequest to improve naming and include tags.
-    UpdateRunStatusRequest:
-      deprecated: true
-      description: Deprecated. Use 'UpdateRunRequest' instead, which allows tag operations.
-      type: object
-      properties:
-        status:
-          type: string
-          enum: ["queued","finished"]
-        result:
-          type: string
-          enum: [nil,"cancelled"]
     UpdateRunRequest:
       type: object
       properties:

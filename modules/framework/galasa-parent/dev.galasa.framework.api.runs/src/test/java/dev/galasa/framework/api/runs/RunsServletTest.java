@@ -8,7 +8,6 @@ package dev.galasa.framework.api.runs;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
@@ -72,28 +71,6 @@ public class RunsServletTest extends BaseServletTest {
 
         String expectedJson = gson.toJson(expectedJsonObj);
         return expectedJson;
-    }
-
-    protected String generatePayload(String[] classNames, String requestorType, String requestor, String testStream, String groupName, String overrideExpectedRequestor, String submissionId, Set<String>tags) {
-        String classes ="";
-        if (overrideExpectedRequestor !=null){
-            requestor = overrideExpectedRequestor;
-        }
-        for (String className : classNames){
-            classes += "\""+className+"\",";
-        }
-        classes = classes.substring(0, classes.length()-1);
-        String payload = "{\"classNames\": ["+classes+"]," +
-            "\"requestorType\": \""+requestorType+"\"," +
-            "\"requestor\": \""+requestor+"\"," +
-            "\"testStream\": \""+testStream+"\"," +
-            "\"obr\": \"this.obr\","+
-            "\"mavenRepository\": \"this.maven.repo\"," +
-            "\"sharedEnvironmentRunTime\": \"envRunTime\"," +
-            "\"overrides\": {}," +
-            "\"trace\": true }";
-            
-        return payload;
     }
     
 }

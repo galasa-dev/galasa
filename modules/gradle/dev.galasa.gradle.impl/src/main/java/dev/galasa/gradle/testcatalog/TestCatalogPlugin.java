@@ -46,7 +46,6 @@ public class TestCatalogPlugin implements Plugin<Project> {
         createOutboundConfigurations(project);
         createSoftwareComponents(project);
         createTestcatBuildTask(project);
-        createTestcatDeployTask(project);
         
         addVariantsToTestcat(project);
         
@@ -89,15 +88,6 @@ public class TestCatalogPlugin implements Plugin<Project> {
         } catch (ReflectiveOperationException err) {
             throw new IllegalArgumentException("Incompatible LazyPublishArtifact constructor for Gradle version " + project.getGradle().getGradleVersion());
         }
-    }
-
-    private void createTestcatDeployTask(Project project) {
-        
-        // Create the new Task, called deploytestcat
-        project.getTasks().register("deploytestcat", TestCatalogDeployTask.class, testcatTask -> {
-            testcatTask.apply();
-        });
-        
     }
 
     private void createSoftwareComponents(Project project) {

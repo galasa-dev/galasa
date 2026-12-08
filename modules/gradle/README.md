@@ -66,37 +66,7 @@ To use the Gradle OBR plugin in a Gradle test project:
     }
     ```
 
-3. The following step is deprecated in v0.33.0 and will be removed in future releases:
-To publish the test catalog to a live Galasa ecosystem, you will need the following lines in your OBR project:
-    ```
-    deployTestCatalog {
-        if ( System.getProperty("GALASA_BOOTSTRAP") != null) {
-            bootstrap = System.getProperty("GALASA_BOOTSTRAP")
-        } else {
-            bootstrap = "none"
-        }
-
-        if (System.getProperty("GALASA_STREAM")!= null) {
-            stream = System.getProperty("GALASA_STREAM")
-        } else {
-            stream = "none"
-        }
-
-        if(System.getProperty("GALASA_TOKEN") != null) {
-            token = System.getProperty("GALASA_TOKEN");
-        } else {
-            token = "none"
-        }
-    }
-    ```
-    
-    These lines set the three properties `bootstrap`, `stream` and `token` based on properties 
-    passed on the build invokation `GALASA_BOOTSTRAP` `GALASA_STREAM` and `GALASA_TOKEN`.
-    
-    It's probably better to have the build accept these values from outside, as GALASA_TOKEN will
-    probably be supplied from a secrets store.
-
-4. Create a `settings.gradle` file in your project's root directory with the following contents:
+3. Create a `settings.gradle` file in your project's root directory with the following contents:
    
     ```groovy
     pluginManagement {
@@ -123,25 +93,15 @@ To publish the test catalog to a live Galasa ecosystem, you will need the follow
     
     If you do this, ensure your `include` statement in your root project's `settings.gradle` file matches the name given to your OBR subproject.
 
-5. Building artifacts
+4. Building artifacts
 
     To verify that the OBR was successfully built, A `gradle build` directory will appear in your OBR directory and within it, a `galasa.obr` file should be present.
 
-6. Publishing artifacts to the local maven repository
+5. Publishing artifacts to the local maven repository
     If you run `gradle clean build publishToMavenLocal` then the artifacts built will be published to the local maven folders on the build machine.
 
-7. Deploying the test catalog to the Galasa ecosystem
+6. Deploying the test catalog to the Galasa ecosystem
 
-    Old method. Deprecated in v0.33.0:
-    ```
-    gradle deploytestcat \
-        -DGALASA_BOOTSTRAP=$GALASA_BOOTSTRAP \
-        -DGALASA_STREAM=$GALASA_STREAM \
-        -DGALASA_TOKEN=$GALASA_TOKEN
-    ```
-    This will pick up values for the bootstrap, stream name and galasa access token from your environmnent variables.
-
-    New method:
     Use the `galasactl properties set` command to set the `location` field of your test stream to refer directly to the URL of the test catalog where it is available from your maven repository.
         
 

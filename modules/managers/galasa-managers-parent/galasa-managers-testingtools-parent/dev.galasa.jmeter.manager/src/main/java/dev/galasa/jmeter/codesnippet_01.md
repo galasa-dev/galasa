@@ -95,7 +95,7 @@ session.getListenerFile("test.jtl")
 Use the following code to check that the test ran correctly. You can use the logs and JMX files for further investigation. If the JMX file has completed its function successfully, a boolean value of true is returned, otherwise a value of false is returned.
 
 ```
-session.statusTest();
+session.isTestSuccessful();
 ```
 </details>
 

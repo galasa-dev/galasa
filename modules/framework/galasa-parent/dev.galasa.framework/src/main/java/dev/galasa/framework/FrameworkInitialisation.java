@@ -51,24 +51,9 @@ public class FrameworkInitialisation implements IFrameworkInitialisation {
     }
 
 
-    /**
-     * @deprecated Use one of the other constructors.
-     */
-    @Deprecated(since = "0.40.0", forRemoval = true)
     public FrameworkInitialisation(
-        Properties bootstrapProperties, 
-        Properties overrideProperties, 
-        boolean isTestRun
-    ) throws URISyntaxException, InvalidSyntaxException, FrameworkException {
-        this(bootstrapProperties, overrideProperties, null, 
-            getBundleContext() , new FileSystem(), new SystemEnvironment(),
-            isTestRun? GalasaFactory.getInstance().newTestRunInitStrategy(): GalasaFactory.getInstance().newDefaultInitStrategy()
-        );
-    }
-
-    public FrameworkInitialisation(
-        Properties bootstrapProperties, 
-        Properties overrideProperties, 
+        Properties bootstrapProperties,
+        Properties overrideProperties,
         IFrameworkInitialisationStrategy initStrategy
     ) throws URISyntaxException, InvalidSyntaxException, FrameworkException {
         this(bootstrapProperties, overrideProperties, null, 
@@ -79,41 +64,7 @@ public class FrameworkInitialisation implements IFrameworkInitialisation {
 
 
     /**
-     * @deprecated Use one of the other constructors.
-     */
-    @Deprecated(since = "0.40.0", forRemoval = true)
-    public FrameworkInitialisation(
-        Properties bootstrapProperties, 
-        Properties overrideProperties,
-        boolean isTestRun,
-        Log initLogger
-    ) throws URISyntaxException, InvalidSyntaxException, FrameworkException {
-        this(bootstrapProperties, overrideProperties, initLogger, 
-            getBundleContext(), new FileSystem(), new SystemEnvironment(),
-            isTestRun? GalasaFactory.getInstance().newTestRunInitStrategy(): GalasaFactory.getInstance().newDefaultInitStrategy()
-        );
-    }
-
-    /**
-     * @deprecated Use one of the other constructors.
-     */
-    @Deprecated(since = "0.40.0", forRemoval = true)
-    public FrameworkInitialisation(
-        Properties bootstrapProperties, 
-        Properties overrideProperties, 
-        boolean isTestRun,
-        Log initLogger,
-        BundleContext bundleContext , 
-        IFileSystem fileSystem,
-        Environment env
-    ) throws URISyntaxException, InvalidSyntaxException, FrameworkException {
-        this(bootstrapProperties, overrideProperties, initLogger, bundleContext, fileSystem, env, 
-            isTestRun? GalasaFactory.getInstance().newTestRunInitStrategy(): GalasaFactory.getInstance().newDefaultInitStrategy()
-        );
-    }
-    
-    /**
-     * 
+     *
      * @param bootstrapProperties
      * @param overrideProperties
      * @param initLogger

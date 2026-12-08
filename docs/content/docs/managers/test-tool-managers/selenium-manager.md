@@ -26,22 +26,22 @@ The Selenium Manager only supports GECKO, CHROME, EDGE and IE WebDrivers.
 Use the following code snippets to help you get started with the Selenium Manager.
  
 
-### Create the Selenium Manager
+### Request a Web Driver
 
-The following snippet shows the minimum code that is required to request the Selenium Manager in a test:
+The following snippet shows the minimum code that is required to request a Web Driver from the Selenium Manager in a test:
 
 ```java
-@SeleniumManager
-public ISeleniumManager seleniumManager;
+@WebDriver
+public IWebDriver webDriver;
 ```
 
-The code creates an interface to the Selenium Manager which will allow the tester to provision web pages to test against.
+The code requests a Web Driver from the Selenium Manager, which the tester can use to open web pages to test against.
 
 
 ### Open a Web Page
 
 ```java
-IWebPage page = seleniumManager.allocateWebPage("https://galasa.dev/");
+IWebPage page = webDriver.allocateWebPage("https://galasa.dev/");
 ```
 
 The code opens a Web Page with a Selenium WebDriver controlling the browser. This object provides an interface for the tester to perform actions on the page to navigate around, check the page content and switch between windows.

@@ -35,9 +35,7 @@ import dev.galasa.framework.spi.language.GalasaTest;
 import dev.galasa.http.spi.IHttpManagerSpi;
 import dev.galasa.kubernetes.spi.IKubernetesManagerSpi;
 import dev.galasa.selenium.Browser;
-import dev.galasa.selenium.ISeleniumManager;
 import dev.galasa.selenium.IWebDriver;
-import dev.galasa.selenium.SeleniumManager;
 import dev.galasa.selenium.SeleniumManagerException;
 import dev.galasa.selenium.SeleniumManagerField;
 import dev.galasa.selenium.WebDriver;
@@ -179,13 +177,6 @@ public class SeleniumManagerImpl extends AbstractManager implements ISeleniumMan
 		}
     }
 
-    @GenerateAnnotatedField(annotation = SeleniumManager.class)
-    public ISeleniumManager generateSeleniumManager(Field field, List<Annotation> annotations) throws ResourceUnavailableException, SeleniumManagerException {
-    	SeleniumManager annoation = field.getAnnotation(SeleniumManager.class);
-        Browser browser = annoation.browser();
-       return this.seleniumEnvironment.allocateDriver(browser);
-    }
-    
     @GenerateAnnotatedField(annotation = WebDriver.class)
     public IWebDriver generateWebDriver(Field field, List<Annotation> annotations) throws ResourceUnavailableException, SeleniumManagerException {
     	WebDriver annoation = field.getAnnotation(WebDriver.class);

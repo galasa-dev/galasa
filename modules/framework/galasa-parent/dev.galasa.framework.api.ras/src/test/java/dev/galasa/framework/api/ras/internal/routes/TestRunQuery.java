@@ -2168,14 +2168,13 @@ public class TestRunQuery extends RasServletTest {
 	}
 
 	@Test
-	public void testQueryWithIncludeCursorReturnsResultsWithNextTokenOK() throws Exception {
+	public void testQueryWithoutCursorReturnsResultsWithNextTokenOK() throws Exception {
 		// Given..
 		List<IRunResult> mockInputRunResults = generateTestDataAscendingTime(1,1,1);
 
         // Build query parameters
         int pageSize = 100;
 		Map<String, String[]> parameterMap = setQueryParameters(pageSize,null, null,null, null, 72, null, null, null);;
-        addQueryParameter(parameterMap, "includeCursor", "true");
 
 		MockHttpServletRequest mockRequest = new MockHttpServletRequest(parameterMap, "/runs");
 		MockRasServletEnvironment mockServletEnvironment = new MockRasServletEnvironment(mockInputRunResults,mockRequest);
@@ -2197,6 +2196,34 @@ public class TestRunQuery extends RasServletTest {
 		String expectedJson = generateExpectedJson(mockInputRunResults, nextCursor, pageSize);
 		assertThat(resp.getStatus()).isEqualTo(200);
 		assertThat(outStream.toString()).isEqualTo(expectedJson);
+		assertThat(resp.getContentType()).isEqualTo("application/json");
+	}
+
+	@Test
+	public void testQueryWithIncludeCursorReturnsUnsupportedQueryParameterError() throws Exception {
+		// Given..
+		List<IRunResult> mockInputRunResults = generateTestDataAscendingTime(1,1,1);
+
+		// Build query parameters, including the 'includeCursor' parameter which is no longer supported.
+		int pageSize = 100;
+		Map<String, String[]> parameterMap = setQueryParameters(pageSize,null, null,null, null, 72, null, null, null);
+		addQueryParameter(parameterMap, "includeCursor", "true");
+
+		MockHttpServletRequest mockRequest = new MockHttpServletRequest(parameterMap, "/runs");
+		MockRasServletEnvironment mockServletEnvironment = new MockRasServletEnvironment(mockInputRunResults,mockRequest);
+
+		RasServlet servlet = mockServletEnvironment.getServlet();
+		HttpServletRequest req = mockServletEnvironment.getRequest();
+		HttpServletResponse resp = mockServletEnvironment.getResponse();
+		ServletOutputStream outStream = resp.getOutputStream();
+
+		// When...
+		servlet.init();
+		servlet.doGet(req,resp);
+
+		// Then...
+		assertThat(resp.getStatus()).isEqualTo(400);
+		assertThat(outStream.toString()).contains("GAL5412E", "includecursor");
 		assertThat(resp.getContentType()).isEqualTo("application/json");
 	}
 
@@ -2386,7 +2413,6 @@ public class TestRunQuery extends RasServletTest {
         // Build query parameters
         int pageSize = 100;
 		Map<String, String[]> parameterMap = setQueryParameters(pageSize,null, run.getTestStructure().getRunName(),null, null, null, null, null, null);;
-        addQueryParameter(parameterMap, "includeCursor", "true");
 
 		MockHttpServletRequest mockRequest = new MockHttpServletRequest(parameterMap, "/runs");
 		MockRasServletEnvironment mockServletEnvironment = new MockRasServletEnvironment(mockInputRunResults,mockRequest);
@@ -2416,7 +2442,6 @@ public class TestRunQuery extends RasServletTest {
         // Build query parameters
         int pageSize = 100;
 		Map<String, String[]> parameterMap = setQueryParameters(pageSize,null, null,null, null, null, null, run.getTestStructure().getGroup(), null);
-        addQueryParameter(parameterMap, "includeCursor", "true");
 
 		MockHttpServletRequest mockRequest = new MockHttpServletRequest(parameterMap, "/runs");
 		MockRasServletEnvironment mockServletEnvironment = new MockRasServletEnvironment(mockInputRunResults,mockRequest);
@@ -2446,7 +2471,6 @@ public class TestRunQuery extends RasServletTest {
         // Build query parameters
         int pageSize = 100;
 		Map<String, String[]> parameterMap = setQueryParameters(pageSize,null, null,null, null, 5, null, run.getTestStructure().getGroup(), null);
-        addQueryParameter(parameterMap, "includeCursor", "true");
 
 		MockHttpServletRequest mockRequest = new MockHttpServletRequest(parameterMap, "/runs");
 		MockRasServletEnvironment mockServletEnvironment = new MockRasServletEnvironment(mockInputRunResults,mockRequest);
@@ -2475,7 +2499,6 @@ public class TestRunQuery extends RasServletTest {
         // Build query parameters
         int pageSize = 100;
 		Map<String, String[]> parameterMap = setQueryParameters(pageSize,null, null,null, null, 5, null, "12345", null);
-        addQueryParameter(parameterMap, "includeCursor", "true");
 
 		MockHttpServletRequest mockRequest = new MockHttpServletRequest(parameterMap, "/runs");
 		MockRasServletEnvironment mockServletEnvironment = new MockRasServletEnvironment(mockInputRunResults,mockRequest);
@@ -2509,7 +2532,6 @@ public class TestRunQuery extends RasServletTest {
 		Map<String, String[]> parameterMap = new HashMap<>();
 		addQueryIntParameter(parameterMap, "size", pageSize);
 		addQueryParameter(parameterMap, "submissionId", mockTestStructure.getSubmissionId());
-        addQueryParameter(parameterMap, "includeCursor", "true");
 
 		MockHttpServletRequest mockRequest = new MockHttpServletRequest(parameterMap, "/runs");
 		MockRasServletEnvironment mockServletEnvironment = new MockRasServletEnvironment(mockInputRunResults,mockRequest);
@@ -2553,7 +2575,6 @@ public class TestRunQuery extends RasServletTest {
 		addQueryIntParameter(parameterMap, "size", pageSize);
 		addQueryParameter(parameterMap, "from", queuedTime.toString());
 		addQueryParameter(parameterMap, "tags", tag);
-        addQueryParameter(parameterMap, "includeCursor", "true");
 
 		MockHttpServletRequest mockRequest = new MockHttpServletRequest(parameterMap, "/runs");
 		MockRasServletEnvironment mockServletEnvironment = new MockRasServletEnvironment(mockInputRunResults,mockRequest);
@@ -2598,7 +2619,6 @@ public class TestRunQuery extends RasServletTest {
         // Build query parameters
         int pageSize = 100;
 		Map<String, String[]> parameterMap = setQueryParameters(pageSize,null, null,null, null, null, null, run.getTestStructure().getGroup(), "methods");
-        addQueryParameter(parameterMap, "includeCursor", "true");
 
 		MockHttpServletRequest mockRequest = new MockHttpServletRequest(parameterMap, "/runs");
 		MockRasServletEnvironment mockServletEnvironment = new MockRasServletEnvironment(mockInputRunResults,mockRequest);
@@ -2652,7 +2672,6 @@ public class TestRunQuery extends RasServletTest {
 		addQueryIntParameter(parameterMap, "size", pageSize);
 		addQueryParameter(parameterMap, "from", queuedTime.toString());
 		addQueryParameter(parameterMap, "tags", String.join(",", tag1, tag2));
-        addQueryParameter(parameterMap, "includeCursor", "true");
 
 		MockHttpServletRequest mockRequest = new MockHttpServletRequest(parameterMap, "/runs");
 		MockRasServletEnvironment mockServletEnvironment = new MockRasServletEnvironment(mockInputRunResults,mockRequest);
@@ -2697,7 +2716,6 @@ public class TestRunQuery extends RasServletTest {
         // Build query parameters
         int pageSize = 100;
 		Map<String, String[]> parameterMap = setQueryParameters(pageSize,null, run.getTestStructure().getRunName(),null, null, null, null,null, "methods");
-        addQueryParameter(parameterMap, "includeCursor", "true");
 
 		MockHttpServletRequest mockRequest = new MockHttpServletRequest(parameterMap, "/runs");
 		MockRasServletEnvironment mockServletEnvironment = new MockRasServletEnvironment(mockInputRunResults,mockRequest);
@@ -2727,7 +2745,6 @@ public class TestRunQuery extends RasServletTest {
         // Build query parameters
         int pageSize = 100;
 		Map<String, String[]> parameterMap = setQueryParameters(pageSize,null, run.getTestStructure().getRunName(),null, null, null, null,null, "some_fake");
-        addQueryParameter(parameterMap, "includeCursor", "true");
 
 		MockHttpServletRequest mockRequest = new MockHttpServletRequest(parameterMap, "/runs");
 		MockRasServletEnvironment mockServletEnvironment = new MockRasServletEnvironment(mockInputRunResults,mockRequest);

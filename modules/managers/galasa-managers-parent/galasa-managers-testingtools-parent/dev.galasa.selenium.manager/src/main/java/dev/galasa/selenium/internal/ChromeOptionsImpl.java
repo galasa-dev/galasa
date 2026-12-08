@@ -59,21 +59,6 @@ public class ChromeOptionsImpl implements IChromeOptions {
         options.setAcceptInsecureCerts(bool);
     }
 
-    /**
-     * @deprecated Use {@link IChromeOptions#addArguments(arguments)} instead.
-     */
-    @Deprecated(forRemoval = true, since = "0.39.0")
-    @Override
-    public void setHeadless(boolean isHeadless) {
-        if (isHeadless) {
-            options.addArguments(List.of("--headless"));
-        } else {
-            throw new UnsupportedOperationException(
-                "setHeadless(false) is no longer supported in Selenium 4. See the Galasa 0.39.0 release notes for guidance on migration."
-            );
-        }
-    }
-
     @Override
     public void setBinary(File path) {
         options.setBinary(path);
@@ -152,15 +137,6 @@ public class ChromeOptionsImpl implements IChromeOptions {
 	@Override
 	public Set<String> getCapabilityNames() {
 		return options.getCapabilityNames();
-	}
-
-    /**
-     * @deprecated Use {@link IChromeOptions#getCapability(string)} instead.
-     */
-    @Deprecated(forRemoval = true, since = "0.39.0")
-	@Override
-	public Object getExperimentalOption(String name) {
-		return options.getCapability(name);
 	}
 
 	@Override
