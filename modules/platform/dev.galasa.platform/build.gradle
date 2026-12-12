@@ -165,7 +165,7 @@ dependencies {
         // Override transitive dependencies for org.apache.felix.bundlerepository:2.0.10 to address CVEs
         api 'org.easymock:easymock:5.7.0'
 
-        api 'org.apache.httpcomponents.client5:httpclient5:5.6.5'
+        api 'org.apache.httpcomponents.client5:httpclient5:5.6.6'
 
         api 'org.apache.kafka:kafka-clients:4.0.2'
         api 'org.apache.kafka:kafka-server-common:4.0.2'
