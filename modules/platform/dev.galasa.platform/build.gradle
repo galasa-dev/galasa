@@ -31,7 +31,7 @@ dependencies {
         api 'biz.aQute.bnd:biz.aQute.resolve:7.1.0'
         api 'biz.aQute.bnd.builder:biz.aQute.bnd.builder.gradle.plugin:7.1.0'
 
-        api 'com.auth0:java-jwt:4.4.0' // used by wrapper.
+        api 'com.auth0:java-jwt:4.6.2' // used by wrapper.
         
         api 'com.fasterxml.jackson.core:jackson-annotations:2.21' // used by wrapper.
         api 'com.fasterxml.jackson.core:jackson-core:2.21.7' // used by wrapper.
