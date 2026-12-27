@@ -3,7 +3,7 @@ module github.com/dev-galasa/buildutils/openapi2beans
 go 1.25
 
 require (
-	github.com/galasa-dev/cli v0.32.0
+	github.com/galasa-dev/cli v0.40.0
 	github.com/spf13/cobra v1.10.2
 	github.com/stretchr/testify v1.9.0
 )
