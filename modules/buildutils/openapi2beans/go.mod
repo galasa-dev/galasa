@@ -5,8 +5,10 @@ go 1.25
 require (
 	github.com/galasa-dev/cli v0.32.0
 	github.com/spf13/cobra v1.10.2
-	github.com/stretchr/testify v1.9.0
+	github.com/stretchr/testify v1.12.1
 )
+
+require go.yaml.in/yaml/v3 v3.0.5 // indirect
 
 require (
 	github.com/cbroglie/mustache v1.4.2
